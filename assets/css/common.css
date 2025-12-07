@@ -1061,7 +1061,8 @@ textarea.form-control {
 }
 
 .product__avt {
-    padding-top: 100%;
+    /* make product image area slightly less tall so cards look wider */
+    padding-top: 80%;
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
@@ -1074,13 +1075,14 @@ textarea.form-control {
 .product__name {
     font-size: 1.6rem;
     font-weight: 500;
-    line-height: 1.8rem;
-    /* allow titles to wrap to multiple lines instead of forcing a single-line ellipsis */
-    height: auto;
-    overflow: visible;
+    line-height: 1.6rem;
+    /* allow up to 2 lines for product titles to avoid truncation */
+    height: calc(1.6rem * 2);
+    overflow: hidden;
     display: block;
-    -webkit-box-orient: unset;
-    -webkit-line-clamp: unset;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
 }
 
 .product__price {

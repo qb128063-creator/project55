@@ -68,21 +68,3 @@ tabs.forEach((tab, index) => {
 //     }
 //     document.querySelector('.input-qty').value = value;
 // }
-
-// Assign product images in sequence (product1.jpg ... product6.jpg) across the page
-document.addEventListener('DOMContentLoaded', function () {
-    try {
-        var imgs = ['product1.jpg','product2.jpg','product3.jpg','product4.jpg','product5.jpg','product6.jpg'];
-        var nodes = Array.from(document.querySelectorAll('.product__avt, img[src*="assets/img/product/product"]'));
-        nodes.forEach(function (el, idx) {
-            var file = imgs[idx % imgs.length];
-            if (el.tagName === 'IMG') {
-                el.src = './assets/img/product/' + file;
-            } else {
-                el.style.backgroundImage = 'url(./assets/img/product/' + file + ')';
-            }
-        });
-    } catch (e) {
-        console.error('Assigning product images failed', e);
-    }
-});

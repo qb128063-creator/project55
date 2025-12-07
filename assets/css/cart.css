@@ -128,7 +128,7 @@
 @media (max-width: 1023px) {
     .main__cart {
         border-right: none;
-        padding-right: none;
+          padding-right: 0;
     }
     .main__pay {
         padding-left: 0;
